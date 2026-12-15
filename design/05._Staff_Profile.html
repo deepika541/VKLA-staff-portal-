@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Staff Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'danger': '#B91C1C',
+            'on-danger': '#FFFFFF',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'info': '#0369A1',
+            'info-container': '#E0F2FE',
+            'on-info-container': '#0C4A6E',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-brand-border px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">Staff Profile</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">VKLA Staff Portal</span>
+        </div>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-8 h-8 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+    </header>
+
+    <main class="flex-1 p-4 pb-8 flex flex-col gap-4">
+
+      <!-- Identity Card with Photo Upload -->
+      <section class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="relative shrink-0">
+            <div id="avatar-initials" class="w-16 h-16 rounded-full bg-brand text-on-brand font-headline text-headline-md flex items-center justify-center overflow-hidden border-2 border-brand-border">
+              AR
+            </div>
+            <img id="avatar-preview" src alt="Staff Photo" class="hidden w-16 h-16 rounded-full object-cover border-2 border-brand">
+            <label for="photo-upload" title="Upload Photo" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-light-surface-card text-brand border border-brand-border shadow-sm flex items-center justify-center cursor-pointer hover:bg-brand hover:text-on-brand transition-colors duration-150">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">photo_camera</span>
+              <input id="photo-upload" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+            </label>
+          </div>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h2 id="profile-display-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-brand">Dr. Ananya Rao</h2>
+            <p id="profile-display-role" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Senior Maths Faculty • +1/+2 &amp; 10th Board</p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-brand">ID: VKLA-1042 • Medavakkam Centre</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="toggleEditPanel()" id="edit-toggle-btn" class="px-2.5 py-1.5 rounded-DEFAULT bg-brand-container text-brand border border-brand-border font-label text-label-sm flex items-center gap-1 shrink-0 hover:bg-brand hover:text-on-brand transition-colors duration-150">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+          <span>Edit</span>
+        </button>
+      </section>
+
+      <!-- Edit Profile Information Form -->
+      <section id="edit-profile-panel" aria-label="Edit Profile Details" class="bg-light-surface-card border border-brand rounded-lg p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand">Edit Profile</h3>
+          <label for="photo-upload" class="px-2.5 py-1 rounded-DEFAULT bg-brand-container text-brand font-label text-label-sm flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">upload</span>
+            <span>Upload Photo</span>
+          </label>
+        </div>
+
+        <form onsubmit="saveProfileChanges(event)" class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Full Name</span>
+            <input id="edit-name" type="text" value="Dr. Ananya Rao" class="w-full rounded-DEFAULT bg-light-surface border border-brand-border px-3 py-2 font-body text-body-md text-light-on-surface focus:border-brand focus:ring-2 focus:ring-brand-container">
+          </label>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Contact Number</span>
+              <input id="edit-phone" type="tel" value="+91 90030 47679" class="w-full rounded-DEFAULT bg-light-surface border border-brand-border px-2.5 py-2 font-mono text-mono-sm text-light-on-surface focus:border-brand focus:ring-2 focus:ring-brand-container">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Emergency Contact</span>
+              <input id="edit-emergency" type="tel" value="+91 98402 55110" class="w-full rounded-DEFAULT bg-light-surface border border-brand-border px-2.5 py-2 font-mono text-mono-sm text-light-on-surface focus:border-brand focus:ring-2 focus:ring-brand-container">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Qualification</span>
+            <input id="edit-qual" type="text" value="M.Sc., B.Ed., Ph.D. (Mathematics)" class="w-full rounded-DEFAULT bg-light-surface border border-brand-border px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-brand focus:ring-2 focus:ring-brand-container">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Residential Address</span>
+            <input id="edit-address" type="text" value="Velachery Main Rd, Medavakkam, Chennai" class="w-full rounded-DEFAULT bg-light-surface border border-brand-border px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-brand focus:ring-2 focus:ring-brand-container">
+          </label>
+
+          <button type="submit" class="w-full py-2.5 px-4 rounded-DEFAULT bg-brand text-on-brand hover:bg-on-brand-container font-label text-label-lg flex items-center justify-center gap-2 transition-colors duration-150">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg">Save Changes</span>
+          </button>
+
+          <div id="profile-save-toast" class="hidden bg-success-container text-on-success-container border border-success rounded-DEFAULT px-3 py-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">Profile details updated successfully.</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Biometric & Permissions Quick Links -->
+      <section class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-3">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand">Attendance &amp; Verification</h3>
+
+        <div class="flex items-center justify-between gap-2 py-2 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-brand" aria-hidden="true">face</span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Face ID Enrollment</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Registered Nov 12, 2026</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full">Active</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 py-1">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-brand" aria-hidden="true">my_location</span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Camera &amp; GPS Permissions</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Medavakkam 50m geofence</p>
+            </div>
+          </div>
+          <a href="../permissions/Permissions.html" class="px-3 py-1 rounded-DEFAULT bg-brand-container text-brand font-label text-label-sm">Manage</a>
+        </div>
+      </section>
+
+      <!-- Assigned Batches & Additional Information -->
+      <section class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-2.5">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand">Employment &amp; Additional Info</h3>
+        <div class="flex items-center justify-between py-1 border-b border-light-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Official Email</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">ananya.rao@vkla.in</span>
+        </div>
+        <div class="flex items-center justify-between py-1 border-b border-light-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mobile</span>
+          <span id="display-phone" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">+91 90030 47679</span>
+        </div>
+        <div class="flex items-center justify-between py-1 border-b border-light-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Emergency</span>
+          <span id="display-emergency" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">+91 98402 55110</span>
+        </div>
+        <div class="flex items-center justify-between py-1 border-b border-light-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Qualification</span>
+          <span id="display-qual" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">M.Sc., B.Ed., Ph.D.</span>
+        </div>
+        <div class="flex items-center justify-between py-1 border-b border-light-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Joined VKLA</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">Jun 12, 2021</span>
+        </div>
+        <div class="flex items-center justify-between py-1 border-b border-light-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Assigned Batches</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand">12th Maths, 10th CBSE, TNPSC</span>
+        </div>
+        <div class="flex items-center justify-between py-1">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Payroll Account</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">HDFC •••• 4821</span>
+        </div>
+      </section>
+
+      <!-- Sign Out Button -->
+      <button type="button" class="w-full py-2.5 px-4 rounded-DEFAULT bg-danger-container text-on-danger-container border border-danger font-label text-label-lg flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Sign Out</span>
+      </button>
+
+    </main>
+  </div>
+
+  <script>
+    function toggleEditPanel() {
+      const panel = document.getElementById('edit-profile-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const preview = document.getElementById('avatar-preview');
+        const initials = document.getElementById('avatar-initials');
+        preview.src = ev.target.result;
+        preview.classList.remove('hidden');
+        initials.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileChanges(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('edit-name').value.trim();
+      const phoneVal = document.getElementById('edit-phone').value.trim();
+      const emergencyVal = document.getElementById('edit-emergency').value.trim();
+      const qualVal = document.getElementById('edit-qual').value.trim();
+
+      if (nameVal) document.getElementById('profile-display-name').textContent = nameVal;
+      if (phoneVal) document.getElementById('display-phone').textContent = phoneVal;
+      if (emergencyVal) document.getElementById('display-emergency').textContent = emergencyVal;
+      if (qualVal) document.getElementById('display-qual').textContent = qualVal;
+
+      document.getElementById('profile-save-toast').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Student Attendance Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'danger': '#B91C1C',
+            'on-danger': '#FFFFFF',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface relative">
+
+    <!-- Top App Bar with Left Hamburger Menu (☰) -->
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-brand-border px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="nav-drawer" aria-expanded="false" onclick="openDrawer()" class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center shrink-0 hover:bg-brand hover:text-on-brand transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <span class="text-[20px] leading-none font-bold" aria-hidden="true">☰</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-8 h-8 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">Student Attendance</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">VKLA Staff Portal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../notifications/Notifications.html" aria-label="Open notifications" title="Notifications" class="relative w-9 h-9 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center hover:bg-brand hover:text-on-brand transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger ring-2 ring-light-surface-card" aria-hidden="true"></span>
+        </a>
+        <div class="w-9 h-9 rounded-full bg-brand text-on-brand flex items-center justify-center font-title text-label-md shrink-0" title="Dr. Ananya Rao">
+          AR
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-out Drawer Backdrop -->
+    <div id="drawer-backdrop" onclick="closeDrawer()" aria-hidden="true" class="fixed inset-0 z-40 bg-light-on-surface/40 opacity-0 pointer-events-none transition-opacity duration-300 ease-out"></div>
+
+    <!-- Left-Side Navigation Drawer -->
+    <aside id="nav-drawer" role="dialog" aria-modal="true" aria-label="Staff Portal Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[82vw] bg-light-surface-card border-r border-brand-border shadow-xl flex flex-col justify-between -translate-x-full transition-transform duration-300 ease-out">
+      <div class="flex flex-col">
+        <div class="px-4 py-4 border-b border-brand-border flex items-center justify-between gap-2 bg-brand-container/60">
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-10 h-10 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">VKLA Academy</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Staff Portal</span>
+            </div>
+          </div>
+          <button type="button" onclick="closeDrawer()" aria-label="Close navigation menu" class="w-8 h-8 rounded-DEFAULT text-brand hover:bg-brand-container flex items-center justify-center transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-3 flex flex-col gap-1.5">
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+          </button>
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Attendance</span>
+          </button>
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left bg-brand text-on-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Students</span>
+          </button>
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Classes</span>
+          </button>
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Salary</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant flex items-center gap-3 bg-light-surface-low">
+        <div class="w-9 h-9 rounded-full bg-brand text-on-brand flex items-center justify-center font-title text-label-md shrink-0">AR</div>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dr. Ananya Rao</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Senior Maths Faculty • VKLA-1042</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Student Attendance Content -->
+    <main class="flex-1 p-4 pb-8 flex flex-col gap-4">
+
+      <!-- Batch Header & Summary -->
+      <section class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span id="batch-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Wed, Dec 09, 2026 • Hall 1</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand">Student Attendance</h1>
+          </div>
+          <span id="batch-time-pill" data-design-text-token="label-sm" class="font-label text-label-sm bg-brand-container text-brand px-2.5 py-1 rounded-full shrink-0">06:30 AM Batch</span>
+        </div>
+
+        <!-- Batch Selector -->
+        <div role="tablist" aria-label="Select batch" class="grid grid-cols-3 gap-1.5 bg-light-surface-low p-1 rounded-DEFAULT border border-light-outline-variant">
+          <button type="button" data-batch="12th" onclick="selectBatch(&#39;12th&#39;)" class="batch-tab py-1.5 px-2 rounded-DEFAULT bg-brand text-on-brand font-label text-label-sm">12th Maths</button>
+          <button type="button" data-batch="10th" onclick="selectBatch(&#39;10th&#39;)" class="batch-tab py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">10th CBSE</button>
+          <button type="button" data-batch="tnpsc" onclick="selectBatch(&#39;tnpsc&#39;)" class="batch-tab py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">TNPSC Gr 2</button>
+        </div>
+
+        <!-- Live Counts -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-success-container rounded-DEFAULT p-2.5 flex flex-col items-center">
+            <span id="count-present" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-success-container tabular-nums">2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">Present</span>
+          </div>
+          <div class="bg-warning-container rounded-DEFAULT p-2.5 flex flex-col items-center">
+            <span id="count-late" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-warning-container tabular-nums">0</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">Late</span>
+          </div>
+          <div class="bg-danger-container rounded-DEFAULT p-2.5 flex flex-col items-center">
+            <span id="count-absent" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-danger-container tabular-nums">1</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-danger-container">Absent</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Attendance Roll List -->
+      <section aria-label="Student Roll Call" class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-brand">Batch Roll Call</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tap to update status</span>
+        </div>
+
+        <!-- 12th Maths: Student 1 (Matches Student Directory) -->
+        <article class="student-row bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-2" data-batch="12th" data-status="present">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Aarav Sharma</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VKLA-12A-04 • 06:28 AM</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="setStatus(this, &#39;present&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-success text-on-success font-label text-label-sm">P</button>
+            <button type="button" onclick="setStatus(this, &#39;late&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">L</button>
+            <button type="button" onclick="setStatus(this, &#39;absent&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">A</button>
+          </div>
+        </article>
+
+        <!-- 12th Maths: Student 2 (Matches Student Directory) -->
+        <article class="student-row bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-2" data-batch="12th" data-status="present">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kavya Iyer</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VKLA-12A-15 • 06:29 AM</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="setStatus(this, &#39;present&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-success text-on-success font-label text-label-sm">P</button>
+            <button type="button" onclick="setStatus(this, &#39;late&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">L</button>
+            <button type="button" onclick="setStatus(this, &#39;absent&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">A</button>
+          </div>
+        </article>
+
+        <!-- 12th Maths: Student 3 -->
+        <article class="student-row bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-2" data-batch="12th" data-status="absent">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Karthik Subramanian</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-danger">VKLA-12A-19 • Parent Notified</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="setStatus(this, &#39;present&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">P</button>
+            <button type="button" onclick="setStatus(this, &#39;late&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">L</button>
+            <button type="button" onclick="setStatus(this, &#39;absent&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-danger text-on-danger font-label text-label-sm">A</button>
+          </div>
+        </article>
+
+        <!-- 10th CBSE: Student 1 (Matches Student Directory) -->
+        <article class="student-row hidden bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-2" data-batch="10th" data-status="present">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Meera Nair</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VKLA-10B-11 • 04:28 PM</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="setStatus(this, &#39;present&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-success text-on-success font-label text-label-sm">P</button>
+            <button type="button" onclick="setStatus(this, &#39;late&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">L</button>
+            <button type="button" onclick="setStatus(this, &#39;absent&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">A</button>
+          </div>
+        </article>
+
+        <!-- 10th CBSE: Student 2 -->
+        <article class="student-row hidden bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-2" data-batch="10th" data-status="present">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Divya Krishnan</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VKLA-10B-14 • 04:29 PM</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="setStatus(this, &#39;present&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-success text-on-success font-label text-label-sm">P</button>
+            <button type="button" onclick="setStatus(this, &#39;late&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">L</button>
+            <button type="button" onclick="setStatus(this, &#39;absent&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">A</button>
+          </div>
+        </article>
+
+        <!-- 10th CBSE: Student 3 -->
+        <article class="student-row hidden bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-2" data-batch="10th" data-status="late">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sanjay Kumar</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning">VKLA-10B-18 • 04:42 PM (12m late)</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="setStatus(this, &#39;present&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">P</button>
+            <button type="button" onclick="setStatus(this, &#39;late&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-warning text-on-warning font-label text-label-sm">L</button>
+            <button type="button" onclick="setStatus(this, &#39;absent&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">A</button>
+          </div>
+        </article>
+
+        <!-- TNPSC Gr 2: Student 1 (Matches Student Directory) -->
+        <article class="student-row hidden bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-2" data-batch="tnpsc" data-status="late">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rohan Verma</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning">VKLA-TN2-08 • 09:45 AM (15m late)</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="setStatus(this, &#39;present&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">P</button>
+            <button type="button" onclick="setStatus(this, &#39;late&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-warning text-on-warning font-label text-label-sm">L</button>
+            <button type="button" onclick="setStatus(this, &#39;absent&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">A</button>
+          </div>
+        </article>
+
+        <!-- TNPSC Gr 2: Student 2 -->
+        <article class="student-row hidden bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-2" data-batch="tnpsc" data-status="present">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Priyaadharshini R.</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">VKLA-TN2-12 • 09:26 AM</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="setStatus(this, &#39;present&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-success text-on-success font-label text-label-sm">P</button>
+            <button type="button" onclick="setStatus(this, &#39;late&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">L</button>
+            <button type="button" onclick="setStatus(this, &#39;absent&#39;)" class="status-btn px-2 py-1 rounded-DEFAULT bg-light-surface-low text-light-on-surface-variant font-label text-label-sm">A</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Save Button & Toast -->
+      <button type="button" onclick="saveStudentAttendance()" class="w-full py-3 px-4 rounded-DEFAULT bg-brand text-on-brand hover:bg-on-brand-container font-label text-label-lg flex items-center justify-center gap-2 transition-colors duration-150">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Save Student Attendance</span>
+      </button>
+
+      <div id="att-save-toast" class="hidden bg-success-container text-on-success-container border border-success rounded-DEFAULT px-3 py-2 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+        <span id="att-save-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm">Student attendance saved for 12th Std Maths.</span>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const drawer = document.getElementById('nav-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const toggleBtn = document.getElementById('menu-toggle');
+    let activeBatch = '12th';
+
+    const batchInfo = {
+      '12th': { meta: 'Wed, Dec 09, 2026 • Hall 1', time: '06:30 AM Batch', label: '12th Std Maths' },
+      '10th': { meta: 'Wed, Dec 09, 2026 • Hall 2', time: '04:30 PM Batch', label: '10th CBSE' },
+      'tnpsc': { meta: 'Wed, Dec 09, 2026 • Hall 3', time: '09:30 AM Batch', label: 'TNPSC Group 2' },
+    };
+
+    function openDrawer() {
+      drawer.classList.remove('-translate-x-full');
+      drawer.classList.add('translate-x-0');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('-translate-x-full');
+      drawer.classList.remove('translate-x-0');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function selectBatch(batch) {
+      activeBatch = batch;
+      document.querySelectorAll('.batch-tab').forEach((btn) => {
+        const active = btn.dataset.batch === batch;
+        btn.classList.toggle('bg-brand', active);
+        btn.classList.toggle('text-on-brand', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+      document.querySelectorAll('.student-row').forEach((row) => {
+        row.classList.toggle('hidden', row.dataset.batch !== batch);
+      });
+      const info = batchInfo[batch];
+      if (info) {
+        document.getElementById('batch-meta').textContent = info.meta;
+        document.getElementById('batch-time-pill').textContent = info.time;
+        document.getElementById('att-save-toast-text').textContent = 'Student attendance saved for ' + info.label + '.';
+      }
+      document.getElementById('att-save-toast').classList.add('hidden');
+      updateCounts();
+    }
+
+    function setStatus(btn, status) {
+      const row = btn.closest('.student-row');
+      row.dataset.status = status;
+      const buttons = row.querySelectorAll('.status-btn');
+      const map = {
+        present: ['bg-success', 'text-on-success'],
+        late: ['bg-warning', 'text-on-warning'],
+        absent: ['bg-danger', 'text-on-danger'],
+      };
+      const keys = ['present', 'late', 'absent'];
+      buttons.forEach((b, idx) => {
+        b.className = 'status-btn px-2 py-1 rounded-DEFAULT font-label text-label-sm ';
+        if (keys[idx] === status) {
+          b.className += map[status].join(' ');
+        } else {
+          b.className += 'bg-light-surface-low text-light-on-surface-variant';
+        }
+      });
+      updateCounts();
+    }
+
+    function updateCounts() {
+      const rows = document.querySelectorAll('.student-row');
+      let p = 0, l = 0, a = 0;
+      rows.forEach((r) => {
+        if (r.dataset.batch !== activeBatch) return;
+        if (r.dataset.status === 'present') p++;
+        else if (r.dataset.status === 'late') l++;
+        else a++;
+      });
+      document.getElementById('count-present').textContent = p;
+      document.getElementById('count-late').textContent = l;
+      document.getElementById('count-absent').textContent = a;
+    }
+
+    function saveStudentAttendance() {
+      document.getElementById('att-save-toast').classList.remove('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
+  </script>
+
+
+</body></html>

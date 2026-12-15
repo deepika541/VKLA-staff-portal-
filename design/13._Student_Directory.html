@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Student Directory</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'danger': '#B91C1C',
+            'on-danger': '#FFFFFF',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'info': '#0369A1',
+            'info-container': '#E0F2FE',
+            'on-info-container': '#0C4A6E',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface relative">
+
+    <!-- Top App Bar with Left Hamburger Menu (☰) -->
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-brand-border px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="nav-drawer" aria-expanded="false" onclick="openDrawer()" class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center shrink-0 hover:bg-brand hover:text-on-brand transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <span class="text-[20px] leading-none font-bold" aria-hidden="true">☰</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-8 h-8 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">Students</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">VKLA Staff Portal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../notifications/Notifications.html" aria-label="Open notifications" title="Notifications" class="relative w-9 h-9 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center hover:bg-brand hover:text-on-brand transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger ring-2 ring-light-surface-card" aria-hidden="true"></span>
+        </a>
+        <div class="w-9 h-9 rounded-full bg-brand text-on-brand flex items-center justify-center font-title text-label-md shrink-0" title="Dr. Ananya Rao">
+          AR
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-out Drawer Backdrop -->
+    <div id="drawer-backdrop" onclick="closeDrawer()" aria-hidden="true" class="fixed inset-0 z-40 bg-light-on-surface/40 opacity-0 pointer-events-none transition-opacity duration-300 ease-out"></div>
+
+    <!-- Left-Side Navigation Drawer -->
+    <aside id="nav-drawer" role="dialog" aria-modal="true" aria-label="Staff Portal Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[82vw] bg-light-surface-card border-r border-brand-border shadow-xl flex flex-col justify-between -translate-x-full transition-transform duration-300 ease-out">
+      <div class="flex flex-col">
+        <div class="px-4 py-4 border-b border-brand-border flex items-center justify-between gap-2 bg-brand-container/60">
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-10 h-10 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">VKLA Academy</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Staff Portal</span>
+            </div>
+          </div>
+          <button type="button" onclick="closeDrawer()" aria-label="Close navigation menu" class="w-8 h-8 rounded-DEFAULT text-brand hover:bg-brand-container flex items-center justify-center transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-3 flex flex-col gap-1.5">
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+          </button>
+
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Attendance</span>
+          </button>
+
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left bg-brand text-on-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Students</span>
+          </button>
+
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Classes</span>
+          </button>
+
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Salary</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant flex items-center gap-3 bg-light-surface-low">
+        <div class="w-9 h-9 rounded-full bg-brand text-on-brand flex items-center justify-center font-title text-label-md shrink-0">
+          AR
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dr. Ananya Rao</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Associate Professor • FAC-1042</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 pb-8 flex flex-col gap-4">
+
+      <!-- Directory Header -->
+      <section class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand">Student Directory</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">VKLA Batches, guardians &amp; daily logs</p>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md bg-brand-container text-brand px-2.5 py-1 rounded-full tabular-nums shrink-0">142 Total</span>
+      </section>
+
+      <!-- Search & Batch Filter Chips -->
+      <section aria-label="Search and filter students" class="flex flex-col gap-2.5">
+        <label class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-brand absolute left-3 pointer-events-none">search</span>
+          <input id="student-search" type="search" oninput="filterStudents()" placeholder="Search student or ID (e.g. VKLA-12A-04)..." class="w-full rounded-DEFAULT bg-light-surface-card border border-brand-border pl-10 pr-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand focus:ring-2 focus:ring-brand-container">
+        </label>
+
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by batch">
+          <button type="button" data-section="all" onclick="setSectionFilter(&#39;all&#39;)" class="sec-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-brand text-on-brand transition-colors duration-150">All Batches</button>
+          <button type="button" data-section="12th Std" onclick="setSectionFilter(&#39;12th Std&#39;)" class="sec-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-card border border-brand-border text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">12th Std</button>
+          <button type="button" data-section="10th Std" onclick="setSectionFilter(&#39;10th Std&#39;)" class="sec-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-card border border-brand-border text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">10th Std</button>
+          <button type="button" data-section="TNPSC" onclick="setSectionFilter(&#39;TNPSC&#39;)" class="sec-filter-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-surface-card border border-brand-border text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">TNPSC</button>
+        </div>
+      </section>
+
+      <!-- Student List -->
+      <section aria-label="Student list" class="flex flex-col gap-2">
+        <button type="button" data-id="aarav" data-name="aarav sharma" data-roll="vkla-12a-04" data-section="12th Std" onclick="selectStudent(&#39;aarav&#39;)" class="student-card text-left w-full bg-light-surface-card border-2 border-brand rounded-md p-3.5 flex items-center justify-between gap-3 shadow-sm transition-colors duration-150">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-brand text-on-brand font-title text-label-lg flex items-center justify-center shrink-0">AS</div>
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-brand">Aarav Sharma</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">VKLA-12A-04 • 12th Std Maths (Morning)</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full tabular-nums shrink-0">94%</span>
+        </button>
+
+        <button type="button" data-id="meera" data-name="meera nair" data-roll="vkla-10b-11" data-section="10th Std" onclick="selectStudent(&#39;meera&#39;)" class="student-card text-left w-full bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-3 hover:border-brand transition-colors duration-150">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-brand-container text-brand font-title text-label-lg flex items-center justify-center shrink-0">MN</div>
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Meera Nair</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">VKLA-10B-11 • 10th CBSE (Evening)</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full tabular-nums shrink-0">97%</span>
+        </button>
+
+        <button type="button" data-id="rohan" data-name="rohan verma" data-roll="vkla-tn2-08" data-section="TNPSC" onclick="selectStudent(&#39;rohan&#39;)" class="student-card text-left w-full bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-3 hover:border-brand transition-colors duration-150">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-brand-container text-brand font-title text-label-lg flex items-center justify-center shrink-0">RV</div>
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rohan Verma</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">VKLA-TN2-08 • TNPSC Group 2 (Weekend)</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2.5 py-0.5 rounded-full tabular-nums shrink-0">81%</span>
+        </button>
+
+        <button type="button" data-id="kavya" data-name="kavya iyer" data-roll="vkla-12a-15" data-section="12th Std" onclick="selectStudent(&#39;kavya&#39;)" class="student-card text-left w-full bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-3 hover:border-brand transition-colors duration-150">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full bg-brand-container text-brand font-title text-label-lg flex items-center justify-center shrink-0">KI</div>
+            <div class="min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kavya Iyer</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">VKLA-12A-15 • 12th Std EMC (Evening)</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full tabular-nums shrink-0">91%</span>
+        </button>
+      </section>
+
+      <!-- Selected Student Detail View -->
+      <article aria-label="Selected Student Details" class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-3.5">
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-light-outline-variant">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="detail-initials" class="w-11 h-11 rounded-full bg-brand text-on-brand font-title text-title-md flex items-center justify-center shrink-0">AS</div>
+            <div class="min-w-0">
+              <h2 id="detail-name" data-design-text-token="title-lg" class="font-title text-title-lg text-brand">Aarav Sharma</h2>
+              <p id="detail-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">VKLA-12A-04 • 12th Std Maths (Morning Batch)</p>
+            </div>
+          </div>
+          <span id="detail-att" data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-1 rounded-full tabular-nums shrink-0">94%</span>
+        </div>
+
+        <!-- Contact & Guardian -->
+        <div class="grid grid-cols-1 gap-2.5">
+          <div class="bg-brand-container/60 border border-brand-border rounded-md p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand">Student Contact</span>
+            <p id="detail-email" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">aarav.s@vkla.in</p>
+            <p id="detail-phone" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+91 98401 22104</p>
+          </div>
+          <div class="bg-brand-container/60 border border-brand-border rounded-md p-3 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand">Parent / Guardian</span>
+            <p id="detail-guardian" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Rajesh Sharma (Father)</p>
+            <p id="detail-gphone" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+91 98401 11890</p>
+          </div>
+        </div>
+
+        <!-- Test Snapshot -->
+        <div class="bg-light-surface-low border border-light-outline-variant rounded-md p-3 flex items-center justify-between gap-2">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Latest Test Snapshot</span>
+            <p id="detail-test-name" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">12th Weekly Unit Test</p>
+          </div>
+          <span id="detail-score" data-design-text-token="label-lg" class="font-label text-label-lg text-brand tabular-nums shrink-0">46 / 50 (A+)</span>
+        </div>
+
+        <!-- Student Daily Logs -->
+        <div class="flex flex-col gap-2 pt-1">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-brand">Daily Logs</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Recent Sessions</span>
+          </div>
+
+          <div id="detail-daily-logs" class="flex flex-col gap-2">
+            <div class="border border-light-outline-variant rounded-DEFAULT p-2.5 flex items-center justify-between gap-2 bg-light-surface">
+              <div class="min-w-0">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dec 09 • Wed</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12th Maths • 06:30 AM • Hall 1</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0">Present</span>
+            </div>
+
+            <div class="border border-light-outline-variant rounded-DEFAULT p-2.5 flex items-center justify-between gap-2 bg-light-surface">
+              <div class="min-w-0">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dec 08 • Tue</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12th EMC • 05:00 PM • On Time</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0">Present</span>
+            </div>
+
+            <div class="border border-light-outline-variant rounded-DEFAULT p-2.5 flex items-center justify-between gap-2 bg-light-surface">
+              <div class="min-w-0">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dec 07 • Mon</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12th Maths • 06:44 AM • 14m Late</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-warning-container text-on-warning-container px-2.5 py-0.5 rounded-full shrink-0">Late</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    const students = {
+      aarav: {
+        initials: 'AS',
+        name: 'Aarav Sharma',
+        meta: 'VKLA-12A-04 • 12th Std Maths (Morning Batch)',
+        att: '94%',
+        attClass: 'bg-success-container text-on-success-container',
+        email: 'aarav.s@vkla.in',
+        phone: '+91 98401 22104',
+        guardian: 'Rajesh Sharma (Father)',
+        gphone: '+91 98401 11890',
+        testName: '12th Weekly Unit Test',
+        score: '46 / 50 (A+)',
+        logs: [
+          { day: 'Dec 09 • Wed', info: '12th Maths • 06:30 AM • Hall 1', status: 'Present', badge: 'bg-success-container text-on-success-container' },
+          { day: 'Dec 08 • Tue', info: '12th EMC • 05:00 PM • On Time', status: 'Present', badge: 'bg-success-container text-on-success-container' },
+          { day: 'Dec 07 • Mon', info: '12th Maths • 06:44 AM • 14m Late', status: 'Late', badge: 'bg-warning-container text-on-warning-container' },
+        ],
+      },
+      meera: {
+        initials: 'MN',
+        name: 'Meera Nair',
+        meta: 'VKLA-10B-11 • 10th CBSE (Evening Batch)',
+        att: '97%',
+        attClass: 'bg-success-container text-on-success-container',
+        email: 'meera.n@vkla.in',
+        phone: '+91 98401 33419',
+        guardian: 'Lakshmi Nair (Mother)',
+        gphone: '+91 98401 33410',
+        testName: '10th CBSE Maths Mock',
+        score: '48 / 50 (A+)',
+        logs: [
+          { day: 'Dec 09 • Wed', info: '10th Maths • 04:30 PM • Hall 2', status: 'Present', badge: 'bg-success-container text-on-success-container' },
+          { day: 'Dec 08 • Tue', info: '10th Science • 05:30 PM • On Time', status: 'Present', badge: 'bg-success-container text-on-success-container' },
+          { day: 'Dec 07 • Mon', info: '10th Maths • 04:28 PM • On Time', status: 'Present', badge: 'bg-success-container text-on-success-container' },
+        ],
+      },
+      rohan: {
+        initials: 'RV',
+        name: 'Rohan Verma',
+        meta: 'VKLA-TN2-08 • TNPSC Group 2 (Weekend)',
+        att: '81%',
+        attClass: 'bg-warning-container text-on-warning-container',
+        email: 'rohan.v@vkla.in',
+        phone: '+91 98401 77612',
+        guardian: 'Vikram Verma (Father)',
+        gphone: '+91 98401 77600',
+        testName: 'TNPSC Aptitude Mock',
+        score: '39 / 50 (B+)',
+        logs: [
+          { day: 'Dec 07 • Mon', info: 'TNPSC Revision • 09:45 AM • 15m Late', status: 'Late', badge: 'bg-warning-container text-on-warning-container' },
+          { day: 'Dec 06 • Sun', info: 'Group 2 GS • Absent', status: 'Absent', badge: 'bg-danger-container text-on-danger-container' },
+          { day: 'Dec 05 • Sat', info: 'TNPSC Aptitude • 09:30 AM • Hall 3', status: 'Present', badge: 'bg-success-container text-on-success-container' },
+        ],
+      },
+      kavya: {
+        initials: 'KI',
+        name: 'Kavya Iyer',
+        meta: 'VKLA-12A-15 • 12th Std EMC (Evening Batch)',
+        att: '91%',
+        attClass: 'bg-success-container text-on-success-container',
+        email: 'kavya.i@vkla.in',
+        phone: '+91 98401 66541',
+        guardian: 'Suresh Iyer (Father)',
+        gphone: '+91 98401 66500',
+        testName: '12th EMC Bridge Test',
+        score: '44 / 50 (A)',
+        logs: [
+          { day: 'Dec 09 • Wed', info: '12th EMC • 05:00 PM • Hall 1', status: 'Present', badge: 'bg-success-container text-on-success-container' },
+          { day: 'Dec 08 • Tue', info: '12th Maths • 06:00 PM • On Time', status: 'Present', badge: 'bg-success-container text-on-success-container' },
+          { day: 'Dec 07 • Mon', info: '12th EMC • Parent Leave Note', status: 'Leave', badge: 'bg-info-container text-on-info-container' },
+        ],
+      },
+    };
+
+    let activeSection = 'all';
+    const drawer = document.getElementById('nav-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const toggleBtn = document.getElementById('menu-toggle');
+
+    function openDrawer() {
+      drawer.classList.remove('-translate-x-full');
+      drawer.classList.add('translate-x-0');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('-translate-x-full');
+      drawer.classList.remove('translate-x-0');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function setSectionFilter(sec) {
+      activeSection = sec;
+      document.querySelectorAll('.sec-filter-btn').forEach((btn) => {
+        const isActive = btn.dataset.section === sec;
+        btn.classList.toggle('bg-brand', isActive);
+        btn.classList.toggle('text-on-brand', isActive);
+        btn.classList.toggle('bg-light-surface-card', !isActive);
+        btn.classList.toggle('border', !isActive);
+        btn.classList.toggle('border-brand-border', !isActive);
+        btn.classList.toggle('text-light-on-surface', !isActive);
+      });
+      filterStudents();
+    }
+
+    function filterStudents() {
+      const q = document.getElementById('student-search').value.trim().toLowerCase();
+      document.querySelectorAll('.student-card').forEach((card) => {
+        const matchesQuery = !q || card.dataset.name.includes(q) || card.dataset.roll.includes(q);
+        const matchesSection = activeSection === 'all' || card.dataset.section === activeSection;
+        card.classList.toggle('hidden', !(matchesQuery && matchesSection));
+      });
+    }
+
+    function selectStudent(id) {
+      const s = students[id];
+      if (!s) return;
+
+      document.querySelectorAll('.student-card').forEach((card) => {
+        const isSelected = card.dataset.id === id;
+        card.classList.toggle('border-2', isSelected);
+        card.classList.toggle('border-brand', isSelected);
+        card.classList.toggle('shadow-sm', isSelected);
+        card.classList.toggle('border', !isSelected);
+        card.classList.toggle('border-brand-border', !isSelected);
+        const titleEl = card.querySelector('h2');
+        if (titleEl) {
+          titleEl.classList.toggle('text-brand', isSelected);
+          titleEl.classList.toggle('text-light-on-surface', !isSelected);
+        }
+      });
+
+      document.getElementById('detail-initials').textContent = s.initials;
+      document.getElementById('detail-name').textContent = s.name;
+      document.getElementById('detail-meta').textContent = s.meta;
+      const attBadge = document.getElementById('detail-att');
+      attBadge.textContent = s.att;
+      attBadge.className = 'font-label text-label-sm px-2.5 py-1 rounded-full tabular-nums shrink-0 ' + s.attClass;
+      document.getElementById('detail-email').textContent = s.email;
+      document.getElementById('detail-phone').textContent = s.phone;
+      document.getElementById('detail-guardian').textContent = s.guardian;
+      document.getElementById('detail-gphone').textContent = s.gphone;
+      document.getElementById('detail-test-name').textContent = s.testName;
+      document.getElementById('detail-score').textContent = s.score;
+
+      const logsContainer = document.getElementById('detail-daily-logs');
+      logsContainer.innerHTML = s.logs.map((log) => `
+        <div class="border border-light-outline-variant rounded-DEFAULT p-2.5 flex items-center justify-between gap-2 bg-light-surface">
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">${log.day}</p>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${log.info}</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm ${log.badge} px-2.5 py-0.5 rounded-full shrink-0">${log.status}</span>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+      }
+    });
+  </script>
+
+
+</body></html>

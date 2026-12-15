@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Face &amp; Location Check-In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'danger': '#B91C1C',
+            'on-danger': '#FFFFFF',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'info': '#0369A1',
+            'info-container': '#E0F2FE',
+            'on-info-container': '#0C4A6E',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface relative">
+
+    <!-- Contextual Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-brand-border px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" aria-label="Back to Staff Home" class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">Face &amp; Location Check-In</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">VKLA Medavakkam Campus</span>
+        </div>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-8 h-8 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+    </header>
+
+    <main class="flex-1 p-4 pb-8 flex flex-col gap-3.5">
+
+      <!-- State Switcher for Design Review -->
+      <div role="tablist" aria-label="Check-in state preview" class="grid grid-cols-4 gap-1 bg-light-surface-low p-1 rounded-DEFAULT border border-light-outline-variant">
+        <button type="button" data-state="ready" onclick="setCheckInState(&#39;ready&#39;)" class="state-tab py-1.5 px-1.5 rounded-DEFAULT bg-brand text-on-brand font-label text-label-sm">Ready</button>
+        <button type="button" data-state="permission" onclick="setCheckInState(&#39;permission&#39;)" class="state-tab py-1.5 px-1.5 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">Permission</button>
+        <button type="button" data-state="failed" onclick="setCheckInState(&#39;failed&#39;)" class="state-tab py-1.5 px-1.5 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">Face Fail</button>
+        <button type="button" data-state="success" onclick="setCheckInState(&#39;success&#39;)" class="state-tab py-1.5 px-1.5 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">Checked In</button>
+      </div>
+
+      <!-- Medavakkam Geofence Status Card -->
+      <section aria-label="Campus Geofence Status" class="bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="geo-icon-box" class="w-9 h-9 rounded-full bg-brand-container text-brand flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <p id="geo-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Within 50m Geofence • Medavakkam</p>
+            <p id="geo-coords" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">12.9171° N, 80.1923° E • 18m from centre</p>
+          </div>
+        </div>
+        <span id="geo-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0">GPS OK</span>
+      </section>
+
+      <!-- Camera Viewfinder / Permission / Success Container -->
+      <section id="viewfinder-card" class="relative w-full aspect-[4/4] rounded-xl overflow-hidden border-2 border-brand bg-on-brand-container flex flex-col items-center justify-center p-5 text-center shadow-sm">
+        <!-- Ready / Failed Face Oval -->
+        <div id="camera-live-ui" class="flex flex-col items-center justify-center gap-3 w-full">
+          <div id="face-oval" class="w-44 h-56 rounded-full border-2 border-dashed border-brand-border flex flex-col items-center justify-center gap-2 relative bg-brand/30">
+            <span class="material-symbols-outlined text-[48px] text-on-brand" aria-hidden="true">face</span>
+            <span id="oval-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-on-brand">Align face inside oval</span>
+          </div>
+          <p id="camera-caption" data-design-text-token="body-sm" class="font-body text-body-sm text-brand-container">Front camera active • Good lighting detected</p>
+        </div>
+
+        <!-- Permission Blocked Overlay -->
+        <div id="permission-ui" class="hidden flex flex-col items-center justify-center gap-3 max-w-xs">
+          <div class="w-14 h-14 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">no_photography</span>
+          </div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-brand">Camera &amp; GPS Access Required</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-container">Allow Camera and Precise Location in device settings to verify your check-in at VKLA Medavakkam.</p>
+          <button type="button" onclick="setCheckInState(&#39;ready&#39;)" class="px-4 py-2 rounded-DEFAULT bg-on-brand text-brand font-label text-label-md">Grant Permissions</button>
+        </div>
+
+        <!-- Success Overlay -->
+        <div id="success-ui" class="hidden flex flex-col items-center justify-center gap-3 max-w-xs">
+          <div class="w-14 h-14 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px]" aria-hidden="true">check_circle</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-brand">Check-In Recorded</h2>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-brand-container tabular-nums">08:42 AM • Wed, Dec 09, 2026</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-brand-container">Verified at Tambaram–Velachery Rd, Medavakkam (98% Face Match).</p>
+        </div>
+      </section>
+
+      <!-- Status Banner -->
+      <div id="status-banner" role="status" class="bg-light-surface-card border border-brand-border rounded-md px-3.5 py-3 flex items-center gap-3 shadow-sm">
+        <span id="status-icon" class="material-symbols-outlined text-[20px] text-success shrink-0" aria-hidden="true">verified_user</span>
+        <div class="flex flex-col">
+          <span id="status-title" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Liveness Ready • Face Match Enabled</span>
+          <span id="status-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap Confirm Check-In to record your 08:45 AM shift.</span>
+        </div>
+      </div>
+
+      <!-- Primary Action Button -->
+      <button id="primary-checkin-btn" type="button" onclick="handlePrimaryAction()" class="w-full py-3 px-4 rounded-DEFAULT bg-brand text-on-brand hover:bg-on-brand-container font-label text-label-lg flex items-center justify-center gap-2 transition-colors duration-150">
+        <span id="primary-btn-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span id="primary-btn-text" data-design-text-token="label-lg">Confirm Check-In</span>
+      </button>
+
+      <!-- Manual Regularization Fallback -->
+      <div class="bg-light-surface-card border border-brand-border rounded-md p-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[18px] text-brand shrink-0" aria-hidden="true">edit_calendar</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">GPS or camera issue? Submit manual regularization</span>
+        </div>
+        <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-brand-container text-brand font-label text-label-sm shrink-0">Request</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    let currentState = 'ready';
+
+    function setCheckInState(state) {
+      currentState = state;
+      document.querySelectorAll('.state-tab').forEach((btn) => {
+        const active = btn.dataset.state === state;
+        btn.classList.toggle('bg-brand', active);
+        btn.classList.toggle('text-on-brand', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+
+      const liveUI = document.getElementById('camera-live-ui');
+      const permUI = document.getElementById('permission-ui');
+      const succUI = document.getElementById('success-ui');
+      const oval = document.getElementById('face-oval');
+      const ovalHint = document.getElementById('oval-hint');
+      const camCap = document.getElementById('camera-caption');
+
+      const geoTitle = document.getElementById('geo-title');
+      const geoCoords = document.getElementById('geo-coords');
+      const geoBadge = document.getElementById('geo-badge');
+
+      const statusBanner = document.getElementById('status-banner');
+      const statusIcon = document.getElementById('status-icon');
+      const statusTitle = document.getElementById('status-title');
+      const statusSub = document.getElementById('status-sub');
+
+      const primaryBtn = document.getElementById('primary-checkin-btn');
+      const primaryIcon = document.getElementById('primary-btn-icon');
+      const primaryText = document.getElementById('primary-btn-text');
+
+      liveUI.classList.add('hidden');
+      permUI.classList.add('hidden');
+      succUI.classList.add('hidden');
+      statusBanner.className = 'bg-light-surface-card border rounded-md px-3.5 py-3 flex items-center gap-3 shadow-sm border-brand-border';
+
+      if (state === 'ready') {
+        liveUI.classList.remove('hidden');
+        oval.className = 'w-44 h-56 rounded-full border-2 border-dashed border-brand-border flex flex-col items-center justify-center gap-2 relative bg-brand/30';
+        ovalHint.textContent = 'Align face inside oval';
+        camCap.textContent = 'Front camera active • Good lighting detected';
+        geoTitle.textContent = 'Within 50m Geofence • Medavakkam';
+        geoCoords.textContent = '12.9171° N, 80.1923° E • 18m from centre';
+        geoBadge.textContent = 'GPS OK';
+        geoBadge.className = 'font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0';
+        statusIcon.textContent = 'verified_user';
+        statusIcon.className = 'material-symbols-outlined text-[20px] text-success shrink-0';
+        statusTitle.textContent = 'Liveness Ready • Face Match Enabled';
+        statusSub.textContent = 'Tap Confirm Check-In to record your 08:45 AM shift.';
+        primaryIcon.textContent = 'check_circle';
+        primaryText.textContent = 'Confirm Check-In';
+      } else if (state === 'permission') {
+        permUI.classList.remove('hidden');
+        geoTitle.textContent = 'Location Permission Denied';
+        geoCoords.textContent = 'Enable Precise GPS for Medavakkam Campus';
+        geoBadge.textContent = 'Blocked';
+        geoBadge.className = 'font-label text-label-sm bg-warning-container text-on-warning-container px-2.5 py-0.5 rounded-full shrink-0';
+        statusBanner.classList.add('border-warning');
+        statusIcon.textContent = 'warning';
+        statusIcon.className = 'material-symbols-outlined text-[20px] text-warning shrink-0';
+        statusTitle.textContent = 'Permissions Needed';
+        statusSub.textContent = 'Camera and Location permissions are required for self check-in.';
+        primaryIcon.textContent = 'settings';
+        primaryText.textContent = 'Open Device Permissions';
+      } else if (state === 'failed') {
+        liveUI.classList.remove('hidden');
+        oval.className = 'w-44 h-56 rounded-full border-2 border-dashed border-danger flex flex-col items-center justify-center gap-2 relative bg-danger/20';
+        ovalHint.textContent = 'Face match failed';
+        camCap.textContent = 'Low confidence (54%) • Move to brighter light';
+        geoTitle.textContent = 'Within 50m Geofence • Medavakkam';
+        geoCoords.textContent = '12.9171° N, 80.1923° E • 18m from centre';
+        geoBadge.textContent = 'GPS OK';
+        geoBadge.className = 'font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0';
+        statusBanner.classList.add('border-danger');
+        statusIcon.textContent = 'error';
+        statusIcon.className = 'material-symbols-outlined text-[20px] text-danger shrink-0';
+        statusTitle.textContent = 'Face Verification Failed';
+        statusSub.textContent = 'Remove glasses/mask and retry, or submit manual regularization.';
+        primaryIcon.textContent = 'refresh';
+        primaryText.textContent = 'Retry Face Scan';
+      } else if (state === 'success') {
+        succUI.classList.remove('hidden');
+        geoTitle.textContent = 'Checked In • Medavakkam Campus';
+        geoCoords.textContent = '12.9171° N, 80.1923° E • Verified 08:42 AM';
+        geoBadge.textContent = 'Verified';
+        geoBadge.className = 'font-label text-label-sm bg-success text-on-success px-2.5 py-0.5 rounded-full shrink-0';
+        statusBanner.classList.add('border-success');
+        statusIcon.textContent = 'task_alt';
+        statusIcon.className = 'material-symbols-outlined text-[20px] text-success shrink-0';
+        statusTitle.textContent = 'Attendance Marked for Dec 09';
+        statusSub.textContent = 'Face & GPS verified. Shift ends at 04:30 PM.';
+        primaryIcon.textContent = 'home';
+        primaryText.textContent = 'Back to Staff Home';
+      }
+    }
+
+    function handlePrimaryAction() {
+      if (currentState === 'ready') {
+        setCheckInState('success');
+      } else if (currentState === 'failed' || currentState === 'permission') {
+        setCheckInState('ready');
+      } else {
+        setCheckInState('ready');
+      }
+    }
+  </script>
+
+
+</body></html>

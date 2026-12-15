@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'info': '#0369A1',
+            'info-container': '#E0F2FE',
+            'on-info-container': '#0C4A6E',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface">
+
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-brand-border px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" aria-label="Back to Staff Home" class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">Notifications</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">VKLA Staff Alerts</span>
+        </div>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-8 h-8 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+    </header>
+
+    <main class="flex-1 p-4 pb-8 flex flex-col gap-3.5">
+
+      <!-- Category Filter -->
+      <div role="tablist" aria-label="Filter notifications" class="grid grid-cols-4 gap-1.5 bg-light-surface-low p-1 rounded-DEFAULT border border-light-outline-variant">
+        <button type="button" data-cat="all" onclick="filterNotifs(&#39;all&#39;)" class="notif-tab py-1.5 px-2 rounded-DEFAULT bg-brand text-on-brand font-label text-label-sm">All</button>
+        <button type="button" data-cat="attendance" onclick="filterNotifs(&#39;attendance&#39;)" class="notif-tab py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">Attendance</button>
+        <button type="button" data-cat="payroll" onclick="filterNotifs(&#39;payroll&#39;)" class="notif-tab py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">Payroll</button>
+        <button type="button" data-cat="batches" onclick="filterNotifs(&#39;batches&#39;)" class="notif-tab py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">Batches</button>
+      </div>
+
+      <!-- Notification Cards -->
+      <div class="flex flex-col gap-2.5">
+        <article data-cat="attendance" class="notif-item bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-DEFAULT bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Regularization Approved</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">2h ago</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dec 02 check-out correction approved by Mrs. G. Deepika.</p>
+          </div>
+        </article>
+
+        <article data-cat="batches" class="notif-item bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-DEFAULT bg-brand-container text-brand flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+          </div>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">12th Std Weekend Revision</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">Today</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Saturday Maths &amp; EMC Bridge Batch scheduled at 09:30 AM, Hall 2.</p>
+          </div>
+        </article>
+
+        <article data-cat="payroll" class="notif-item bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-DEFAULT bg-brand-container text-brand flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          </div>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">November Payslip Released</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">Nov 30</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Your November 2026 salary slip (₹78,450) is ready to view.</p>
+          </div>
+        </article>
+
+        <article data-cat="attendance" class="notif-item bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-DEFAULT bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notification_important</span>
+          </div>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Check-Out Reminder</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">Yesterday</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Remember to mark check-out before leaving Medavakkam campus.</p>
+          </div>
+        </article>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function filterNotifs(cat) {
+      document.querySelectorAll('.notif-tab').forEach((btn) => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('bg-brand', active);
+        btn.classList.toggle('text-on-brand', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+      document.querySelectorAll('.notif-item').forEach((item) => {
+        item.classList.toggle('hidden', cat !== 'all' && item.dataset.cat !== cat);
+      });
+    }
+  </script>
+
+
+</body></html>

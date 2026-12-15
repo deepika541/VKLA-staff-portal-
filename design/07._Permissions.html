@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Device Permissions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'danger': '#B91C1C',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface">
+
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-brand-border px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" aria-label="Back" class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">Device Permissions</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Camera &amp; Location Access</span>
+        </div>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-8 h-8 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+    </header>
+
+    <main class="flex-1 p-4 pb-8 flex flex-col gap-4">
+
+      <section class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-1">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand">Required for Check-In</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          VKLA Staff Portal uses Camera for face verification and Precise Location to confirm you are inside the Medavakkam campus geofence.
+        </p>
+      </section>
+
+      <!-- Camera Permission Card -->
+      <article class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_camera</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Camera Access</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Face check-in &amp; biometric enrollment</p>
+            </div>
+          </div>
+          <span id="cam-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0">Allowed</span>
+        </div>
+        <button type="button" onclick="togglePerm(&#39;cam&#39;)" class="w-full py-2 px-3 rounded-DEFAULT bg-brand-container text-brand border border-brand-border font-label text-label-md">
+          Toggle Camera State (Preview)
+        </button>
+      </article>
+
+      <!-- Location Permission Card -->
+      <article class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">location_on</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Precise Location (GPS)</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">50m Medavakkam campus geofence</p>
+            </div>
+          </div>
+          <span id="gps-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-danger-container text-on-danger-container px-2.5 py-0.5 rounded-full shrink-0">Denied</span>
+        </div>
+        <div id="gps-warning" class="bg-warning-container text-on-warning-container rounded-DEFAULT px-3 py-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">warning</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Enable &#34;While Using the App&#34; &amp; &#34;Precise&#34; in OS Settings.</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="togglePerm(&#39;gps&#39;)" class="py-2 px-3 rounded-DEFAULT bg-brand text-on-brand font-label text-label-md">Grant GPS</button>
+          <button type="button" class="py-2 px-3 rounded-DEFAULT bg-brand-container text-brand border border-brand-border font-label text-label-md">Open Settings</button>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    const permState = { cam: true, gps: false };
+    function togglePerm(key) {
+      permState[key] = !permState[key];
+      const badge = document.getElementById(key + '-badge');
+      if (permState[key]) {
+        badge.textContent = 'Allowed';
+        badge.className = 'font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0';
+      } else {
+        badge.textContent = 'Denied';
+        badge.className = 'font-label text-label-sm bg-danger-container text-on-danger-container px-2.5 py-0.5 rounded-full shrink-0';
+      }
+      if (key === 'gps') {
+        document.getElementById('gps-warning').classList.toggle('hidden', permState.gps);
+      }
+    }
+  </script>
+
+
+</body></html>

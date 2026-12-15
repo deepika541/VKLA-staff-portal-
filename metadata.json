@@ -1,0 +1,6 @@
+{
+  "name": "VKLA Academy Staff Portal",
+  "description": "Staff attendance, biometric verification, student roll call, test records, and payroll portal for Victory Kalaimagal Academy.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

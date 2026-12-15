@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Face Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'danger': '#B91C1C',
+            'on-danger': '#FFFFFF',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-brand-border px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" aria-label="Back to Profile" class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">Face Registration</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Biometric Enrollment</span>
+        </div>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-8 h-8 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+    </header>
+
+    <main class="flex-1 p-4 pb-8 flex flex-col gap-4">
+
+      <!-- 3-Step Angle Progress -->
+      <section aria-label="Capture Steps" class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="setStep(1)" id="step-1" class="bg-brand text-on-brand rounded-md p-2.5 flex flex-col items-center gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">1. Front</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">Look straight</span>
+        </button>
+        <button type="button" onclick="setStep(2)" id="step-2" class="bg-light-surface-card border border-brand-border text-light-on-surface rounded-md p-2.5 flex flex-col items-center gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">2. Left</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Turn slightly</span>
+        </button>
+        <button type="button" onclick="setStep(3)" id="step-3" class="bg-light-surface-card border border-brand-border text-light-on-surface rounded-md p-2.5 flex flex-col items-center gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">3. Right</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Turn slightly</span>
+        </button>
+      </section>
+
+      <!-- Camera Enrollment Frame -->
+      <section class="w-full aspect-square rounded-xl border-2 border-brand bg-on-brand-container flex flex-col items-center justify-center p-5 text-center gap-3">
+        <div id="enroll-oval" class="w-44 h-56 rounded-full border-2 border-dashed border-brand-border bg-brand/30 flex flex-col items-center justify-center gap-2">
+          <span id="enroll-icon" class="material-symbols-outlined text-[48px] text-on-brand" aria-hidden="true">face</span>
+          <span id="enroll-prompt" data-design-text-token="label-md" class="font-label text-label-md text-on-brand">Look straight ahead</span>
+        </div>
+        <p id="enroll-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-brand-container">Step 1 of 3 • Keep face well-lit and centered</p>
+      </section>
+
+      <!-- Guidelines -->
+      <article class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-2">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-brand">Enrollment Guidelines</h2>
+        <div class="flex items-center gap-2 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true">wb_sunny</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Stand in even indoor lighting without strong backlight.</span>
+        </div>
+        <div class="flex items-center gap-2 text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-brand" aria-hidden="true">visibility</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Remove sunglasses or face coverings during capture.</span>
+        </div>
+      </article>
+
+      <button id="capture-btn" type="button" onclick="nextStep()" class="w-full py-3 px-4 rounded-DEFAULT bg-brand text-on-brand hover:bg-on-brand-container font-label text-label-lg flex items-center justify-center gap-2 transition-colors duration-150">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+        <span id="capture-btn-label" data-design-text-token="label-lg">Capture Front Angle</span>
+      </button>
+
+    </main>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    function setStep(step) {
+      currentStep = step;
+      [1, 2, 3].forEach((n) => {
+        const el = document.getElementById('step-' + n);
+        const active = n === step;
+        el.className = active
+          ? 'bg-brand text-on-brand rounded-md p-2.5 flex flex-col items-center gap-1'
+          : 'bg-light-surface-card border border-brand-border text-light-on-surface rounded-md p-2.5 flex flex-col items-center gap-1';
+      });
+      const prompt = document.getElementById('enroll-prompt');
+      const sub = document.getElementById('enroll-sub');
+      const btnLabel = document.getElementById('capture-btn-label');
+      const icon = document.getElementById('enroll-icon');
+
+      if (step === 1) {
+        icon.textContent = 'face';
+        prompt.textContent = 'Look straight ahead';
+        sub.textContent = 'Step 1 of 3 • Keep face well-lit and centered';
+        btnLabel.textContent = 'Capture Front Angle';
+      } else if (step === 2) {
+        icon.textContent = 'face';
+        prompt.textContent = 'Turn slightly left';
+        sub.textContent = 'Step 2 of 3 • Hold steady for 1 second';
+        btnLabel.textContent = 'Capture Left Angle';
+      } else if (step === 3) {
+        icon.textContent = 'face';
+        prompt.textContent = 'Turn slightly right';
+        sub.textContent = 'Step 3 of 3 • Hold steady for 1 second';
+        btnLabel.textContent = 'Complete Registration';
+      } else {
+        icon.textContent = 'verified';
+        prompt.textContent = 'Face Registered!';
+        sub.textContent = 'Biometric template saved for Dr. Ananya Rao (VKLA-1042)';
+        btnLabel.textContent = 'Re-register Face';
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < 4) {
+        setStep(currentStep + 1);
+      } else {
+        setStep(1);
+      }
+    }
+  </script>
+
+
+</body></html>

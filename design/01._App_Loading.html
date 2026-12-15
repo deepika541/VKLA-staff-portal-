@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — App Loading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes loading-slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+    .loading-bar {
+      animation: loading-slide 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-card text-light-on-surface font-body antialiased">
+  <main class="min-h-screen max-w-md mx-auto bg-light-surface-card flex flex-col items-center justify-between px-6 py-12 text-center">
+
+    <!-- Top Spacer / Version Pill -->
+    <div class="pt-4">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-brand-container text-brand border border-brand-border px-3 py-1 rounded-full">
+        VKLA Staff Portal
+      </span>
+    </div>
+
+    <!-- Center Academy Logo & Name -->
+    <section aria-label="Academy Branding" class="flex flex-col items-center gap-5">
+      <div class="w-28 h-28 rounded-xl bg-light-surface-card p-3 shadow-sm border-2 border-brand flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="Victory Kalaimagal Academy Logo" class="w-full h-full object-contain" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+      </div>
+
+      <div class="flex flex-col gap-1.5 max-w-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-brand leading-tight">
+          Victory Kalaimagal Academy
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Tuition &amp; Coaching Centre • Medavakkam, Chennai
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Loading Progress & Footer -->
+    <footer class="w-full max-w-xs flex flex-col items-center gap-3 pb-2">
+      <div class="w-full h-1.5 rounded-full bg-brand-container overflow-hidden">
+        <div class="loading-bar w-2/5 h-full rounded-full bg-brand"></div>
+      </div>
+      <p data-design-text-token="label-md" class="font-label text-label-md text-brand">
+        Loading Staff Portal…
+      </p>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+        Academic Year 2026–27 • v1.0
+      </span>
+    </footer>
+
+  </main>
+
+
+</body></html>

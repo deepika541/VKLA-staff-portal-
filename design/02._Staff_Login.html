@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Staff Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'danger': '#B91C1C',
+            'on-danger': '#FFFFFF',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'info': '#0369A1',
+            'info-container': '#E0F2FE',
+            'on-info-container': '#0C4A6E',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between max-w-md mx-auto bg-light-surface px-4 py-6 gap-5">
+
+    <!-- Branding Header -->
+    <header class="flex flex-col items-center text-center gap-3 pt-2">
+      <div class="w-20 h-20 rounded-xl bg-light-surface-card border-2 border-brand p-2 shadow-sm flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-full h-full object-contain" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand">Victory Kalaimagal Academy</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Staff Portal • Medavakkam, Chennai</p>
+      </div>
+    </header>
+
+    <!-- Login Card -->
+    <main class="flex flex-col gap-4">
+      <section class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-col gap-0.5 pb-3 border-b border-light-outline-variant">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-brand">Staff Sign In</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Use your VKLA Staff ID, Biometric, or Campus SSO.</p>
+        </div>
+
+        <!-- Global Error / Status Banner -->
+        <div id="login-alert" role="alert" class="hidden rounded-DEFAULT px-3 py-2.5 flex items-start gap-2 border">
+          <span id="login-alert-icon" class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <p id="login-alert-text" data-design-text-token="body-sm" class="font-body text-body-sm"></p>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-3.5" onsubmit="handleSignIn(event)" novalidate>
+          <!-- Staff ID -->
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Staff ID or VKLA Email</span>
+            <input id="staff-id-input" type="text" value="ananya.rao@vkla.in" placeholder="e.g. VKLA-1042 or name@vkla.in" oninput="clearFieldError(&#39;staff-id&#39;)" class="w-full rounded-DEFAULT bg-light-surface border border-brand-border px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand focus:ring-2 focus:ring-brand-container">
+            <span id="staff-id-error" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-danger">Enter a valid VKLA Staff ID or @vkla.in email.</span>
+          </label>
+
+          <!-- Password -->
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+              <button type="button" onclick="showForgotNote()" data-design-text-token="label-sm" class="font-label text-label-sm text-brand underline">Forgot password?</button>
+            </div>
+            <div class="relative flex items-center">
+              <input id="password-input" type="password" value="••••••••" placeholder="Enter password" oninput="clearFieldError(&#39;password&#39;)" class="w-full rounded-DEFAULT bg-light-surface border border-brand-border pl-3 pr-10 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand focus:ring-2 focus:ring-brand-container">
+              <button type="button" onclick="togglePassword()" aria-label="Toggle password visibility" class="absolute right-2 p-1.5 rounded-DEFAULT text-brand hover:bg-brand-container">
+                <span id="pw-eye" class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+            <span id="password-error" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-danger">Password must be at least 6 characters.</span>
+          </label>
+
+          <button type="submit" class="w-full py-2.5 px-4 rounded-DEFAULT bg-brand text-on-brand hover:bg-on-brand-container font-label text-label-lg flex items-center justify-center gap-2 transition-colors duration-150">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3">
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">OR QUICK ACCESS</span>
+          <div class="h-px flex-1 bg-light-outline-variant"></div>
+        </div>
+
+        <!-- Biometric & Campus SSO -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="triggerBiometric()" class="py-2.5 px-3 rounded-DEFAULT bg-brand-container text-brand border border-brand-border hover:bg-brand hover:text-on-brand font-label text-label-md flex items-center justify-center gap-1.5 transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fingerprint</span>
+            <span data-design-text-token="label-md">Biometric</span>
+          </button>
+
+          <button type="button" onclick="triggerSSO()" class="py-2.5 px-3 rounded-DEFAULT bg-brand-container text-brand border border-brand-border hover:bg-brand hover:text-on-brand font-label text-label-md flex items-center justify-center gap-1.5 transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md">Campus SSO</span>
+          </button>
+        </div>
+
+        <!-- Validation State Preview Controls (for Design Review) -->
+        <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Preview Validation States</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="previewInvalidError()" class="py-1.5 px-2 rounded-DEFAULT bg-light-surface-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-brand">Invalid Login</button>
+            <button type="button" onclick="previewBiometricFail()" class="py-1.5 px-2 rounded-DEFAULT bg-light-surface-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-brand">Biometric Fail</button>
+            <button type="button" onclick="resetLoginStates()" class="py-1.5 px-2 rounded-DEFAULT bg-light-surface-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-brand">Reset</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center flex flex-col gap-0.5 pb-2">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-brand">VKLA Academy • Academic Year 2026–27</p>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Need access? Contact Medavakkam Admin Office</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function showAlert(type, message) {
+      const box = document.getElementById('login-alert');
+      const icon = document.getElementById('login-alert-icon');
+      const text = document.getElementById('login-alert-text');
+      box.classList.remove('hidden', 'bg-danger-container', 'border-danger', 'text-on-danger-container', 'bg-success-container', 'border-success', 'text-on-success-container', 'bg-info-container', 'border-info', 'text-on-info-container');
+
+      if (type === 'error') {
+        box.classList.add('bg-danger-container', 'border-danger', 'text-on-danger-container');
+        icon.textContent = 'error';
+      } else if (type === 'success') {
+        box.classList.add('bg-success-container', 'border-success', 'text-on-success-container');
+        icon.textContent = 'check_circle';
+      } else {
+        box.classList.add('bg-info-container', 'border-info', 'text-on-info-container');
+        icon.textContent = 'info';
+      }
+      text.textContent = message;
+    }
+
+    function clearFieldError(field) {
+      document.getElementById(field + '-error').classList.add('hidden');
+      const input = document.getElementById(field + '-input');
+      input.classList.remove('border-danger');
+      input.classList.add('border-brand-border');
+    }
+
+    function togglePassword() {
+      const p = document.getElementById('password-input');
+      const eye = document.getElementById('pw-eye');
+      if (p.type === 'password') {
+        p.type = 'text';
+        eye.textContent = 'visibility_off';
+      } else {
+        p.type = 'password';
+        eye.textContent = 'visibility';
+      }
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('staff-id-input').value.trim();
+      const pwVal = document.getElementById('password-input').value.trim();
+      let valid = true;
+
+      if (!idVal) {
+        document.getElementById('staff-id-error').classList.remove('hidden');
+        document.getElementById('staff-id-input').classList.add('border-danger');
+        valid = false;
+      }
+      if (pwVal.length < 6) {
+        document.getElementById('password-error').classList.remove('hidden');
+        document.getElementById('password-input').classList.add('border-danger');
+        valid = false;
+      }
+      if (!valid) {
+        showAlert('error', 'Please fix the highlighted fields to sign in.');
+        return;
+      }
+      showAlert('success', 'Signed in as Dr. Ananya Rao (VKLA-1042).');
+    }
+
+    function triggerBiometric() {
+      showAlert('success', 'Device biometric verified. Signing in to VKLA Staff Portal...');
+    }
+
+    function triggerSSO() {
+      showAlert('info', 'Connecting to VKLA Workspace SSO (vkla.in)...');
+    }
+
+    function showForgotNote() {
+      showAlert('info', 'Password reset links are issued by VKLA Admin (Medavakkam).');
+    }
+
+    function previewInvalidError() {
+      document.getElementById('staff-id-error').classList.remove('hidden');
+      document.getElementById('staff-id-input').classList.add('border-danger');
+      showAlert('error', 'Invalid Staff ID or password. 2 attempts remaining before lock.');
+    }
+
+    function previewBiometricFail() {
+      showAlert('error', 'Biometric not recognized or unavailable on this device. Use Staff ID & Password.');
+    }
+
+    function resetLoginStates() {
+      clearFieldError('staff-id');
+      clearFieldError('password');
+      document.getElementById('login-alert').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

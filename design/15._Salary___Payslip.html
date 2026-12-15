@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VKLA Academy — Salary &amp; Payslip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#1A3EB3',
+            'on-brand': '#FFFFFF',
+            'brand-container': '#EEF2FF',
+            'on-brand-container': '#102673',
+            'brand-border': '#C7D4FA',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-container': '#DCFCE7',
+            'on-success-container': '#14532D',
+            'warning': '#B45309',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FEF3C7',
+            'on-warning-container': '#78350F',
+            'danger': '#B91C1C',
+            'on-danger': '#FFFFFF',
+            'danger-container': '#FEE2E2',
+            'on-danger-container': '#7F1D1D',
+            'info': '#0369A1',
+            'info-container': '#E0F2FE',
+            'on-info-container': '#0C4A6E',
+            'light-surface': '#F8FAFF',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-low': '#F1F4FD',
+            'light-on-surface': '#1A1B22',
+            'light-on-surface-variant': '#4A5068',
+            'light-outline-variant': '#D6DDF2',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Text"', 'sans-serif'],
+            'headline': ['"Red Hat Text"', 'sans-serif'],
+            'title': ['"Red Hat Text"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface relative">
+
+    <!-- Top App Bar with Left Hamburger Menu (☰) -->
+    <header class="sticky top-0 z-30 bg-light-surface-card border-b border-brand-border px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="nav-drawer" aria-expanded="false" onclick="openDrawer()" class="w-10 h-10 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center shrink-0 hover:bg-brand hover:text-on-brand transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <span class="text-[20px] leading-none font-bold" aria-hidden="true">☰</span>
+        </button>
+
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-8 h-8 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">Salary</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">VKLA Staff Portal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../notifications/Notifications.html" aria-label="Open notifications" title="Notifications" class="relative w-9 h-9 rounded-DEFAULT bg-brand-container text-brand border border-brand-border flex items-center justify-center hover:bg-brand hover:text-on-brand transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-danger ring-2 ring-light-surface-card" aria-hidden="true"></span>
+        </a>
+        <div class="w-9 h-9 rounded-full bg-brand text-on-brand flex items-center justify-center font-title text-label-md shrink-0" title="Dr. Ananya Rao">
+          AR
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-out Drawer Backdrop -->
+    <div id="drawer-backdrop" onclick="closeDrawer()" aria-hidden="true" class="fixed inset-0 z-40 bg-light-on-surface/40 opacity-0 pointer-events-none transition-opacity duration-300 ease-out"></div>
+
+    <!-- Left-Side Navigation Drawer -->
+    <aside id="nav-drawer" role="dialog" aria-modal="true" aria-label="Staff Portal Navigation" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[82vw] bg-light-surface-card border-r border-brand-border shadow-xl flex flex-col justify-between -translate-x-full transition-transform duration-300 ease-out">
+      <div class="flex flex-col">
+        <div class="px-4 py-4 border-b border-brand-border flex items-center justify-between gap-2 bg-brand-container/60">
+          <div class="flex items-center gap-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPlTvcs2le_X2oVq0tNVW0nk6bouPvDvNHKZ0aPF_sN-84W4yDh91-ulfuVg8t0rRyu-2ctr4BgtkRyMXaBk7PC4JtcbAUFb4Qz8dtK1DUVRIlDCBawoAurGMdnzpgQGEux_zkOAg2FHVoCRcfZhjBHf33ZPFf3ABnoRsCRRVodHh-fAlniEWRveuiqcz3cdkh5qhOBJDmC-j3OAT8VTDKpTHCxXfS_JpztGeJD2AipB3Kf1JlMvw1-w" alt="VKLA Academy Logo" class="w-10 h-10 rounded-DEFAULT object-contain bg-light-surface-card border border-brand-border p-0.5 shrink-0" data-stitch-original-src="e759cf61b3707033===../../uploads/logo-1-e581f7.png">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-brand leading-tight">VKLA Academy</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Staff Portal</span>
+            </div>
+          </div>
+          <button type="button" onclick="closeDrawer()" aria-label="Close navigation menu" class="w-8 h-8 rounded-DEFAULT text-brand hover:bg-brand-container flex items-center justify-center transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-3 flex flex-col gap-1.5">
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+          </button>
+
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Attendance</span>
+          </button>
+
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Students</span>
+          </button>
+
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left text-light-on-surface hover:bg-brand-container hover:text-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Classes</span>
+          </button>
+
+          <button type="button" onclick="closeDrawer()" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-DEFAULT text-left bg-brand text-on-brand transition-colors duration-150">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Salary</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant flex items-center gap-3 bg-light-surface-low">
+        <div class="w-9 h-9 rounded-full bg-brand text-on-brand flex items-center justify-center font-title text-label-md shrink-0">
+          AR
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dr. Ananya Rao</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Associate Professor • FAC-1042</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Salary & Payslip Content -->
+    <main class="flex-1 p-4 pb-8 flex flex-col gap-4">
+
+      <!-- View State Switcher (for Design Review) -->
+      <div role="tablist" aria-label="Salary screen state" class="grid grid-cols-3 gap-1.5 bg-light-surface-low p-1 rounded-DEFAULT border border-light-outline-variant">
+        <button type="button" data-view="loaded" onclick="setSalaryView(&#39;loaded&#39;)" class="sal-view-btn py-1.5 px-2 rounded-DEFAULT bg-brand text-on-brand font-label text-label-sm">Loaded</button>
+        <button type="button" data-view="loading" onclick="setSalaryView(&#39;loading&#39;)" class="sal-view-btn py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">Loading</button>
+        <button type="button" data-view="unavailable" onclick="setSalaryView(&#39;unavailable&#39;)" class="sal-view-btn py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant font-label text-label-sm">Unavailable</button>
+      </div>
+
+      <!-- Loading Skeleton State -->
+      <section id="salary-loading" class="hidden flex flex-col gap-3" aria-label="Loading payroll">
+        <div class="bg-light-surface-card border border-brand-border rounded-lg p-4 flex flex-col gap-3 animate-pulse">
+          <div class="h-4 w-32 bg-light-surface-low rounded-DEFAULT"></div>
+          <div class="h-8 w-40 bg-light-surface-low rounded-DEFAULT"></div>
+          <div class="h-10 w-full bg-brand-container rounded-DEFAULT"></div>
+        </div>
+        <div class="bg-light-surface-card border border-brand-border rounded-lg p-4 flex flex-col gap-2.5 animate-pulse">
+          <div class="h-5 w-28 bg-light-surface-low rounded-DEFAULT"></div>
+          <div class="h-4 w-full bg-light-surface-low rounded-DEFAULT"></div>
+          <div class="h-4 w-full bg-light-surface-low rounded-DEFAULT"></div>
+          <div class="h-4 w-3/4 bg-light-surface-low rounded-DEFAULT"></div>
+        </div>
+      </section>
+
+      <!-- Payslip Unavailable State -->
+      <section id="salary-unavailable" class="hidden bg-light-surface-card border border-brand-border rounded-lg p-6 text-center flex flex-col items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-brand-container text-brand flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-brand">Payslip Not Generated Yet</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          December 2026 payroll is still in processing. Your payslip will be available after month-end approval.
+        </p>
+        <button type="button" onclick="setSalaryView(&#39;loaded&#39;)" class="px-4 py-2 rounded-DEFAULT bg-brand text-on-brand font-label text-label-md">View November 2026 Slip</button>
+      </section>
+
+      <div id="salary-loaded" class="flex flex-col gap-4">
+      <!-- Pay Period Selector -->
+      <section aria-label="Pay Period Selector" class="grid grid-cols-3 gap-1.5 bg-light-surface-low p-1 rounded-DEFAULT border border-light-outline-variant">
+        <button type="button" data-month="nov" onclick="selectMonth(&#39;nov&#39;)" class="month-btn py-1.5 px-2 rounded-DEFAULT bg-brand text-on-brand font-label text-label-sm transition-colors duration-150">Nov 2026</button>
+        <button type="button" data-month="oct" onclick="selectMonth(&#39;oct&#39;)" class="month-btn py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant hover:text-brand font-label text-label-sm transition-colors duration-150">Oct 2026</button>
+        <button type="button" data-month="sep" onclick="selectMonth(&#39;sep&#39;)" class="month-btn py-1.5 px-2 rounded-DEFAULT text-light-on-surface-variant hover:text-brand font-label text-label-sm transition-colors duration-150">Sep 2026</button>
+      </section>
+
+      <!-- Net Pay Hero Card -->
+      <section aria-label="Net Pay Summary" class="bg-brand text-on-brand rounded-lg p-4 shadow-sm flex flex-col gap-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span id="pay-period-label" data-design-text-token="label-sm" class="font-label text-label-sm opacity-90">Net Pay • November 2026</span>
+            <p id="net-pay-amount" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">₹78,450</p>
+            <p id="credit-meta" data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">Credited Nov 30, 2026 • HDFC •••• 4821</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-success-container text-on-success-container px-2.5 py-0.5 rounded-full shrink-0">Paid</span>
+        </div>
+
+        <button id="download-payslip-btn" type="button" onclick="handleDownloadPayslip()" class="w-full py-2.5 px-4 rounded-DEFAULT bg-light-surface-card text-brand hover:bg-brand-container font-label text-label-lg flex items-center justify-center gap-2 transition-colors duration-150">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+          <span id="download-btn-text" data-design-text-token="label-lg">Download Payslip</span>
+        </button>
+
+        <div id="payslip-toast" class="hidden bg-on-brand-container/80 text-on-brand rounded-DEFAULT px-3 py-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+          <span id="payslip-toast-text" data-design-text-token="body-sm" class="font-body text-body-sm">Payslip prepared for November 2026 (FAC-1042).</span>
+        </div>
+      </section>
+
+      <!-- Earnings Breakdown -->
+      <article class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-2.5">
+        <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-brand">Earnings</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-brand">Gross Pay</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Basic Pay</span>
+          <span id="earn-basic" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹54,000</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">HRA &amp; Dearness Allowance</span>
+          <span id="earn-hra" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹24,300</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Academic Allowance</span>
+          <span id="earn-academic" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹8,500</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Total Earnings</span>
+          <span id="earn-total" data-design-text-token="title-md" class="font-title text-title-md text-brand tabular-nums">₹86,800</span>
+        </div>
+      </article>
+
+      <!-- Deductions Breakdown -->
+      <article class="bg-light-surface-card border border-brand-border rounded-lg p-4 shadow-sm flex flex-col gap-2.5">
+        <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-brand">Deductions</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-danger">Withheld</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Provident Fund (EPF)</span>
+          <span id="ded-epf" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹5,400</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Professional Tax</span>
+          <span id="ded-pt" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹200</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Income Tax (TDS)</span>
+          <span id="ded-tds" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹2,750</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Total Deductions</span>
+          <span id="ded-total" data-design-text-token="title-md" class="font-title text-title-md text-danger tabular-nums">₹8,350</span>
+        </div>
+      </article>
+
+      <!-- Recent Payslips Archive -->
+      <section aria-label="Recent Payslips" class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-brand">Recent Payslips</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">FY 2026–27</span>
+        </div>
+
+        <article class="bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">November 2026</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">₹78,450 • Credited Nov 30</span>
+          </div>
+          <button type="button" onclick="selectMonth(&#39;nov&#39;); handleDownloadPayslip();" class="px-3 py-1.5 rounded-DEFAULT bg-brand-container text-brand hover:bg-brand hover:text-on-brand font-label text-label-sm flex items-center gap-1.5 transition-colors duration-150 shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Payslip</span>
+          </button>
+        </article>
+
+        <article class="bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">October 2026</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">₹78,450 • Credited Oct 31</span>
+          </div>
+          <button type="button" onclick="selectMonth(&#39;oct&#39;); handleDownloadPayslip();" class="px-3 py-1.5 rounded-DEFAULT bg-brand-container text-brand hover:bg-brand hover:text-on-brand font-label text-label-sm flex items-center gap-1.5 transition-colors duration-150 shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Payslip</span>
+          </button>
+        </article>
+
+        <article class="bg-light-surface-card border border-brand-border rounded-md p-3.5 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">September 2026</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">₹76,950 • Credited Sep 30</span>
+          </div>
+          <button type="button" onclick="selectMonth(&#39;sep&#39;); handleDownloadPayslip();" class="px-3 py-1.5 rounded-DEFAULT bg-brand-container text-brand hover:bg-brand hover:text-on-brand font-label text-label-sm flex items-center gap-1.5 transition-colors duration-150 shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+            <span>Payslip</span>
+          </button>
+        </article>
+      </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function setSalaryView(view) {
+      document.querySelectorAll('.sal-view-btn').forEach((btn) => {
+        const active = btn.dataset.view === view;
+        btn.classList.toggle('bg-brand', active);
+        btn.classList.toggle('text-on-brand', active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+      document.getElementById('salary-loaded').classList.toggle('hidden', view !== 'loaded');
+      document.getElementById('salary-loading').classList.toggle('hidden', view !== 'loading');
+      document.getElementById('salary-unavailable').classList.toggle('hidden', view !== 'unavailable');
+    }
+    const payrollData = {
+      nov: {
+        label: 'Net Pay • November 2026',
+        monthName: 'November 2026',
+        net: '₹78,450',
+        credit: 'Credited Nov 30, 2026 • HDFC •••• 4821',
+        basic: '₹54,000',
+        hra: '₹24,300',
+        academic: '₹8,500',
+        earnTotal: '₹86,800',
+        epf: '₹5,400',
+        pt: '₹200',
+        tds: '₹2,750',
+        dedTotal: '₹8,350',
+      },
+      oct: {
+        label: 'Net Pay • October 2026',
+        monthName: 'October 2026',
+        net: '₹78,450',
+        credit: 'Credited Oct 31, 2026 • HDFC •••• 4821',
+        basic: '₹54,000',
+        hra: '₹24,300',
+        academic: '₹8,500',
+        earnTotal: '₹86,800',
+        epf: '₹5,400',
+        pt: '₹200',
+        tds: '₹2,750',
+        dedTotal: '₹8,350',
+      },
+      sep: {
+        label: 'Net Pay • September 2026',
+        monthName: 'September 2026',
+        net: '₹76,950',
+        credit: 'Credited Sep 30, 2026 • HDFC •••• 4821',
+        basic: '₹54,000',
+        hra: '₹24,300',
+        academic: '₹7,000',
+        earnTotal: '₹85,300',
+        epf: '₹5,400',
+        pt: '₹200',
+        tds: '₹2,750',
+        dedTotal: '₹8,350',
+      },
+    };
+
+    let activeMonth = 'nov';
+    const drawer = document.getElementById('nav-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const toggleBtn = document.getElementById('menu-toggle');
+
+    function openDrawer() {
+      drawer.classList.remove('-translate-x-full');
+      drawer.classList.add('translate-x-0');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('-translate-x-full');
+      drawer.classList.remove('translate-x-0');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function selectMonth(monthKey) {
+      activeMonth = monthKey;
+      const d = payrollData[monthKey];
+
+      document.querySelectorAll('.month-btn').forEach((btn) => {
+        const isActive = btn.dataset.month === monthKey;
+        btn.classList.toggle('bg-brand', isActive);
+        btn.classList.toggle('text-on-brand', isActive);
+        btn.classList.toggle('text-light-on-surface-variant', !isActive);
+      });
+
+      document.getElementById('pay-period-label').textContent = d.label;
+      document.getElementById('net-pay-amount').textContent = d.net;
+      document.getElementById('credit-meta').textContent = d.credit;
+      document.getElementById('earn-basic').textContent = d.basic;
+      document.getElementById('earn-hra').textContent = d.hra;
+      document.getElementById('earn-academic').textContent = d.academic;
+      document.getElementById('earn-total').textContent = d.earnTotal;
+      document.getElementById('ded-epf').textContent = d.epf;
+      document.getElementById('ded-pt').textContent = d.pt;
+      document.getElementById('ded-tds').textContent = d.tds;
+      document.getElementById('ded-total').textContent = d.dedTotal;
+      document.getElementById('payslip-toast').classList.add('hidden');
+      document.getElementById('download-btn-text').textContent = 'Download Payslip';
+    }
+
+    function handleDownloadPayslip() {
+      const d = payrollData[activeMonth];
+      const toast = document.getElementById('payslip-toast');
+      const toastText = document.getElementById('payslip-toast-text');
+      const btnText = document.getElementById('download-btn-text');
+
+      toastText.textContent = 'Payslip ready for ' + d.monthName + ' (FAC-1042).';
+      toast.classList.remove('hidden');
+      btnText.textContent = 'Payslip Ready';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+      }
+    });
+  </script>
+
+
+</body></html>

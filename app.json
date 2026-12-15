@@ -1,0 +1,30 @@
+{
+  "name": "VKLA Academy Staff Portal",
+  "displayName": "VKLA Staff",
+  "expo": {
+    "name": "VKLA Academy Staff Portal",
+    "slug": "vkla-staff-portal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "in.vkla.staffportal",
+      "infoPlist": {
+        "NSCameraUsageDescription": "VKLA Staff Portal uses your camera once for Face Registration and biometric attendance verification.",
+        "NSLocationWhenInUseUsageDescription": "VKLA Staff Portal uses your location to verify the 50m Medavakkam campus geofence."
+      }
+    },
+    "android": {
+      "package": "in.vkla.staffportal",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
